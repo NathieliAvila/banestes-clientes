@@ -31,12 +31,9 @@ function App() {
   //Clientes que foram cadastrados pelo formulário.
   const [clientesCadastrados, setClientesCadastrados] = useState<Cliente[]>([]);
 
-  //Novo cliente cadastrado será guardado.
-  function cadastrarCliente(novo: Cliente) {
-    setClientesCadastrados([...clientesCadastrados, novo]);
-    setBusca("");
-    setPagina(Math.ceil((todosClientes.length + 1 ) / POR_PAGINA));
-  }
+  const [cadastrando, setCadastrando] = useState(false);
+
+
   // useEffect executa o carregamento dos dados quando o componente é montado. Com [], o efeito roda uma vez.
   useEffect(() => {
     carregarDados().then(resultado => {
@@ -84,31 +81,54 @@ function App() {
   const inicio = (pagina - 1) * POR_PAGINA;
   const clientesDaPagina = clientesFiltrados.slice(inicio, inicio + POR_PAGINA);
 
+  //Novo cliente cadastrado será guardado.
+  function cadastrarCliente(novo: Cliente) {
+    setClientesCadastrados([...clientesCadastrados, novo]);
+    setBusca("");
+    setPagina(Math.ceil((todosClientes.length + 1) / POR_PAGINA));
+    setCadastrando(false);
+  }
+
   //RENDERIZAÇÃO DA INTERFACE
+
+  if (clienteSelecionado) {
+    return (
+      <main>
+        <DetalheCliente cliente={clienteSelecionado} aoVoltar={() => setClienteSelecionadoId(null)} contas={contasDoSelecionado} agencia={agenciaDoSelecionado}
+        />
+      </main>
+    );
+  }
+
+  if (cadastrando) {
+    return (
+      <main>
+        <h1>Novo cliente</h1>
+        <FormularioCliente
+          agencias={dados.agencias}
+          clientes={todosClientes}
+          aoCadastrar={cadastrarCliente}
+          aoCancelar={() => setCadastrando(false)}
+        />
+      </main>
+    );
+  }
+
   return (
     <main>
-      {clienteSelecionado ? (<DetalheCliente cliente={clienteSelecionado} aoVoltar={() => setClienteSelecionadoId(null)} contas={contasDoSelecionado} agencia={agenciaDoSelecionado}
-      />
-      ) : (<>
+      <h1>Clientes</h1>
+      <button onClick={() => setCadastrando(true)}>Novo cliente</button>
+      <label htmlFor="busca">Buscar por nome ou CPF/CNPJ</label>
+      <input id="busca" type="search" value={busca}
+        onChange={evento => { setBusca(evento.target.value); setPagina(1) }} />
 
-        <h1>Clientes</h1>
-        <label htmlFor="busca">Buscar por nome ou CPF/CNPJ</label>
-        <input id="busca" type="search" value={busca} onChange={evento => { setBusca(evento.target.value); setPagina(1) }} /> {/* Sempre que o valor da busca mudar, retorna à primeira página. */}
+      {clientesFiltrados.length === 0 ? (<p>Nenhum cliente encontrado</p>) : (<ListaClientes clientes={clientesDaPagina} aoSelecionar={setClienteSelecionadoId} />
+      )}
+      <p>{clientesFiltrados.length} clientes</p>
 
-        {/* Se nenhum cliente corresponder a filtragem, retorna uma mensagem. Se corresponder, renderiza o componente */}
-
-        {clientesFiltrados.length === 0 ? (<p>Nenhum cliente encontrado</p>) : (<ListaClientes clientes={clientesDaPagina} aoSelecionar={setClienteSelecionadoId} />
-        )}
-        <p>{clientesFiltrados.length} clientes</p>
-
-        {<FormularioCliente agencias={dados.agencias} clientes={todosClientes} aoCadastrar={cadastrarCliente} />}
-
-  
-
-        <button disabled={pagina === 1} onClick={() => setPagina(pagina - 1)}>Anterior</button>
-        <p>Página {pagina} de {totalPaginas}</p>
-        <button disabled={pagina === totalPaginas} onClick={() => setPagina(pagina + 1)}>Próxima</button>
-      </>)}
+      <button disabled={pagina === 1} onClick={() => setPagina(pagina - 1)}>Anterior</button>
+      <p>Página {pagina} de {totalPaginas}</p>
+      <button disabled={pagina === totalPaginas} onClick={() => setPagina(pagina + 1)}>Próxima</button>
     </main>
   );
 }

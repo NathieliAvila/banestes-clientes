@@ -13,10 +13,11 @@ interface FormularioClienteProps {
     agencias: Agencia[];
     clientes: Cliente[];
     aoCadastrar: (cliente: Cliente) => void;
+    aoCancelar: () => void;
 
 }
 
-function FormularioCliente({ agencias, clientes, aoCadastrar }: FormularioClienteProps) {
+function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: FormularioClienteProps) {
     const { register, handleSubmit, formState: { errors }, setError, reset } =
         useForm<DadosFormulario>({ resolver: zodResolver(clienteSchema) });
 
@@ -103,6 +104,7 @@ function FormularioCliente({ agencias, clientes, aoCadastrar }: FormularioClient
 
             {errors.codigoAgencia && <p>{errors.codigoAgencia.message}</p>}
 
+            <button type="button" onClick={aoCancelar}>Cancelar</button>
             <button type="submit">Cadastrar</button>
 
         </form>
