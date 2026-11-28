@@ -5,7 +5,7 @@ import { ESTADOS_CIVIS } from "../utils/normalizacao";
 import type { Agencia, Cliente } from "../types";
 import type { DadosFormulario } from "../schemas/clienteSchema";
 import { normalizarCpfCnpj } from "../utils/conversores";
-import { dadosParaCliente } from "../utils/formulario";
+import { dadosParaCliente, gerarProximoId } from "../utils/formulario";
 
 
 //Define o que um componente de formulário precisa receber para cadastrar um novo cliente.
@@ -41,7 +41,7 @@ function FormularioCliente({ agencias, clientes, aoCadastrar }: FormularioClient
             return;
         }
 
-        aoCadastrar(dadosParaCliente(dados));
+        aoCadastrar(dadosParaCliente(dados, gerarProximoId(clientes)));
         reset();
     }
 
