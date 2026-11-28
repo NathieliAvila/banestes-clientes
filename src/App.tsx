@@ -115,21 +115,33 @@ function App() {
   }
 
   return (
-    <main>
-      <h1>Clientes</h1>
-      <button onClick={() => setCadastrando(true)}>Novo cliente</button>
-      <label htmlFor="busca">Buscar por nome ou CPF/CNPJ</label>
-      <input id="busca" type="search" value={busca}
-        onChange={evento => { setBusca(evento.target.value); setPagina(1) }} />
+    <>
+      <header className='topo'>
+        <h1>Clientes</h1>
+        <button className='botao' onClick={() => setCadastrando(true)}>Novo cliente</button>
+      </header>
+      
+      <main>
+        <div className="busca">
+          <label htmlFor="busca">Buscar por nome ou CPF/CNPJ</label>
+          <input id="busca" type="search" value={busca}
+            onChange={evento => { setBusca(evento.target.value); setPagina(1) }} />
+        </div>
 
-      {clientesFiltrados.length === 0 ? (<p>Nenhum cliente encontrado</p>) : (<ListaClientes clientes={clientesDaPagina} aoSelecionar={setClienteSelecionadoId} />
-      )}
-      <p>{clientesFiltrados.length} clientes</p>
+        {clientesFiltrados.length === 0
+        ? (<p className='estado'>Nenhum cliente encontrado</p>) 
+        : (<ListaClientes clientes={clientesDaPagina} aoSelecionar={setClienteSelecionadoId} />
+        )}
 
-      <button disabled={pagina === 1} onClick={() => setPagina(pagina - 1)}>Anterior</button>
-      <p>Página {pagina} de {totalPaginas}</p>
-      <button disabled={pagina === totalPaginas} onClick={() => setPagina(pagina + 1)}>Próxima</button>
-    </main>
+        <p className='contador'>{clientesFiltrados.length} clientes</p>
+
+        <nav className="paginacao" aria-label='Paginação'>
+          <button className='botao' disabled={pagina === 1} onClick={() => setPagina(pagina - 1)}>Anterior</button>
+          <p>Página {pagina} de {totalPaginas}</p>
+          <button className='botao' disabled={pagina === totalPaginas} onClick={() => setPagina(pagina + 1)}>Próxima</button>
+        </nav>
+      </main>
+    </>
   );
 }
 

@@ -1,9 +1,13 @@
 :root {
   --cor-primaria: #140CF2;
   --cor-primaria-escura: #0600af;
+  --cor-botao: #3266A0;
   --cor-destaque: #03A60E;
   --cor-fundo: #f5f6fb;
   --cor-texto: #1c1d2b;
+  --cor-texto-suave: #5b5e73;
+  --cor-borda: #dcdeea;
+  --raio: 12px;
   --espaco: 1rem;
 
 }
@@ -22,11 +26,94 @@ body {
 
 main {
   max-width: 960px;
-  margin: 0 auto;
   padding: var(--espaco);
+  margin: auto;
 }
 
 :focus-visible{
   outline: 2px solid var(--cor-primaria);
-  outline-offset: 1px;
+  outline-offset: 2px;
+}
+
+input, select, button {
+  font: inherit;
+
+}
+
+input, select {
+  width: 100%;
+  padding: 2px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 5px;
+  background-color: white;
+}
+
+.botao{
+  background-color: var(--cor-botao);
+  color: white;
+  border-radius: 4px;
+  min-height: 40px;
+  padding: 4px;
+}
+
+.botao:hover{
+  background-color: var(--cor-destaque);
+  cursor: pointer;
+  
+}
+
+.botao:disabled{
+  background-color: #3265a0af;
+  cursor: not-allowed;
+}
+
+.topo{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--espaco);
+  padding: 12px;
+}
+
+.lista-clientes{
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  margin-top: 1rem;
+
+}
+
+.cartao-cliente{
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  background-color: white;
+  border: 1px solid var(--cor-borda);
+  display: grid;
+  gap: 2px;
+
+}
+
+.cartao-cliente:hover{
+  border: 1px solid var(--cor-borda);
+  box-shadow: 0 4px 12px rgb(0 0 0/12%);
+  transition: .3s;
+  cursor: pointer;
+
+}
+
+.cartao-nome{
+  color: var(--cor-primaria);
+}
+
+.contador{
+  display: flex;
+  justify-content: space-around;
+  margin-top: 12px;
+}
+.paginacao{
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--espaco);
 }

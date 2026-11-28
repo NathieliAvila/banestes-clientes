@@ -1,5 +1,4 @@
 import type { Cliente } from "../types";
-import { formatarData, formatarMoeda } from "../utils/formatacao";
 
 //Define o que um componente de listagem precisa receber para exibir os clientes.
 interface ListaClientesProps {
@@ -9,15 +8,13 @@ interface ListaClientesProps {
 
 function ListaClientes({clientes, aoSelecionar}: ListaClientesProps) {
     return (
-        <ul>
+        <ul className="lista-clientes">
             {clientes.map(cliente => (
                 <li key={cliente.id}>
-                    <button onClick={() => aoSelecionar(cliente.id)}>
-                        <strong>{cliente.nome}</strong>
+                    <button className="cartao-cliente" onClick={() => aoSelecionar(cliente.id)}>
+                        <strong className="cartao-nome">{cliente.nome}</strong>
                         <span>{cliente.cpfCnpj}</span>
                         <span>{cliente.email}</span>
-                        <span>{formatarData(cliente.dataNascimento)}</span>
-                        <span>{formatarMoeda(cliente.rendaAnual)}</span>
                     </button>
                 </li>
             ))}
