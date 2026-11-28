@@ -2,83 +2,110 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { clienteSchema } from "../schemas/clienteSchema";
 import { ESTADOS_CIVIS } from "../utils/normalizacao";
-import type { Agencia } from "../types";
+import type { Agencia, Cliente } from "../types";
 import type { DadosFormulario } from "../schemas/clienteSchema";
+import { normalizarCpfCnpj } from "../utils/conversores";
+import { dadosParaCliente } from "../utils/formulario";
 
 
-
+//Define o que um componente de formulário precisa receber para cadastrar um novo cliente.
 interface FormularioClienteProps {
     agencias: Agencia[];
+    clientes: Cliente[];
+    aoCadastrar: (cliente: Cliente) => void;
+
 }
 
-function FormularioCliente ({agencias}: FormularioClienteProps) {
-    const {register, handleSubmit, formState: {errors} } = 
-    useForm<DadosFormulario>({resolver: zodResolver(clienteSchema)});
+function FormularioCliente({ agencias, clientes, aoCadastrar }: FormularioClienteProps) {
+    const { register, handleSubmit, formState: { errors }, setError, reset } =
+        useForm<DadosFormulario>({ resolver: zodResolver(clienteSchema) });
 
-function aoEnviar(dados: DadosFormulario) {
-    console.log(dados);
-}
+    function aoEnviar(dados: DadosFormulario) {
+        const documento = normalizarCpfCnpj(dados.cpfCnpj);
+        const jaExisteDocumento = clientes.some(c => c.cpfCnpj === documento);
 
+        const email = dados.email;
+        const jaExisteEmail = clientes.some(cliente => cliente.email.trim().toLowerCase() === email.trim().toLowerCase())
 
+        if (jaExisteDocumento && jaExisteEmail) {
+            setError("cpfCnpj", {message: "Já existe um cliente com este CPF/CNPJ."});
+            setError("email", {message: "Já existe um cliente com este email."});
+            return;
 
-return (
-    <form onSubmit={handleSubmit(aoEnviar)}>
-        <label htmlFor="nome">Nome</label>
-        <input id="nome" {...register("nome")} />
-        {errors.nome && <p>{errors.nome.message}</p>}
-
-        <label htmlFor="nomeSocial">Nome social: </label>
-        <input id="nomeSocial" {...register("nomeSocial")} />
-
-        <label htmlFor="dataNascimento">Data de nascimento: </label>
-        <input type="date" id="dataNascimento" {...register("dataNascimento")} />
-        {errors.dataNascimento && <p>{errors.dataNascimento.message}</p>}
-
-        <label htmlFor="cpfCnpj">CPF/CNPJ: </label>
-        <input id="cpfCnpj" {...register("cpfCnpj")} />
-        {errors.cpfCnpj && <p>{errors.cpfCnpj.message}</p>}
-
-        <label htmlFor="rg">RG: </label>
-        <input id="rg" {...register("rg")} />
-
-        <label htmlFor="email">E-mail</label>
-        <input id="email" {...register("email")} />
-        {errors.email && <p>{errors.email.message}</p>}
-
-        <label htmlFor="endereco">Endereço: </label>
-        <input id="endereco" {...register("endereco")} />
-        {errors.endereco && <p>{errors.endereco.message}</p>}
-
-        <label htmlFor="rendaAnual">Renda anual: </label>
-        <input type="number" step="0.01" id="rendaAnual" {...register("rendaAnual")} />
-        {errors.rendaAnual && <p>{errors.rendaAnual.message}</p>}
-
-        <label htmlFor="patrimonio">Patrimônio: </label>
-        <input type="number" step="0.01" id="patrimonio" {...register("patrimonio")} />
-        {errors.patrimonio && <p>{errors.patrimonio.message}</p>}
-
-        <label htmlFor="estadoCivil">Estado civil: </label>
-        <select id="estadoCivil" {...register("estadoCivil")}>
-            <option value="">Selecione</option>
-            {ESTADOS_CIVIS.map(opcao => (
-                <option key={opcao} value={opcao}>{opcao}</option>
-            ))}
-        </select>
-        {errors.estadoCivil && <p>{errors.estadoCivil.message}</p>}
-
-        <label htmlFor="codigoAgencia">Agência: </label>
-        <select id="codigoAgencia" {...register("codigoAgencia")}>
-            <option value="">Selecione</option>
-            {agencias.map(agencia => 
-                (<option key={agencia.id} value={agencia.codigo}>{agencia.nome}</option>
-            ))}
-        </select>
-    
-        {errors.codigoAgencia && <p>{errors.codigoAgencia.message}</p>}
-
-        <button type="submit">Cadastrar</button>
+        } else if (jaExisteDocumento) {
+            setError("cpfCnpj", {message: "Já existe um cliente com este CPF/CNPJ."});
+            return;
             
-    </form>
-);
+        } else if (jaExisteEmail) {
+            setError("email", {message: "Já existe um cliente com este email."});
+            return;
+        }
+
+        aoCadastrar(dadosParaCliente(dados));
+        reset();
+    }
+
+
+    return (
+
+        //handleSubmit valida primeiro e depois chama a função aoEnviar.
+        <form onSubmit={handleSubmit(aoEnviar)}>
+            <label htmlFor="nome">Nome</label>
+            <input id="nome" {...register("nome")} />
+            {errors.nome && <p>{errors.nome.message}</p>}
+
+            <label htmlFor="nomeSocial">Nome social: </label>
+            <input id="nomeSocial" {...register("nomeSocial")} />
+
+            <label htmlFor="dataNascimento">Data de nascimento: </label>
+            <input type="date" id="dataNascimento" {...register("dataNascimento")} />
+            {errors.dataNascimento && <p>{errors.dataNascimento.message}</p>}
+
+            <label htmlFor="cpfCnpj">CPF/CNPJ: </label>
+            <input id="cpfCnpj" {...register("cpfCnpj")} />
+            {errors.cpfCnpj && <p>{errors.cpfCnpj.message}</p>}
+
+            <label htmlFor="rg">RG: </label>
+            <input id="rg" {...register("rg")} />
+
+            <label htmlFor="email">E-mail</label>
+            <input id="email" {...register("email")} />
+            {errors.email && <p>{errors.email.message}</p>}
+
+            <label htmlFor="endereco">Endereço: </label>
+            <input id="endereco" {...register("endereco")} />
+            {errors.endereco && <p>{errors.endereco.message}</p>}
+
+            <label htmlFor="rendaAnual">Renda anual: </label>
+            <input type="number" step="0.01" id="rendaAnual" {...register("rendaAnual")} />
+            {errors.rendaAnual && <p>{errors.rendaAnual.message}</p>}
+
+            <label htmlFor="patrimonio">Patrimônio: </label>
+            <input type="number" step="0.01" id="patrimonio" {...register("patrimonio")} />
+            {errors.patrimonio && <p>{errors.patrimonio.message}</p>}
+
+            <label htmlFor="estadoCivil">Estado civil: </label>
+            <select id="estadoCivil" {...register("estadoCivil")}>
+                <option value="">Selecione</option>
+                {ESTADOS_CIVIS.map(opcao => (
+                    <option key={opcao} value={opcao}>{opcao}</option>
+                ))}
+            </select>
+            {errors.estadoCivil && <p>{errors.estadoCivil.message}</p>}
+
+            <label htmlFor="codigoAgencia">Agência: </label>
+            <select id="codigoAgencia" {...register("codigoAgencia")}>
+                <option value="">Selecione</option>
+                {agencias.map(agencia =>
+                (<option key={agencia.id} value={agencia.codigo}>{agencia.codigo} - {agencia.nome}</option>
+                ))}
+            </select>
+
+            {errors.codigoAgencia && <p>{errors.codigoAgencia.message}</p>}
+
+            <button type="submit">Cadastrar</button>
+
+        </form>
+    );
 }
 export default FormularioCliente;

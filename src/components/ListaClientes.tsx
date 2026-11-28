@@ -1,6 +1,7 @@
 import type { Cliente } from "../types";
 import { formatarData, formatarMoeda } from "../utils/formatacao";
 
+//Define o que um componente de listagem precisa receber para exibir os clientes.
 interface ListaClientesProps {
     clientes: Cliente[];
     aoSelecionar: (id: string) => void;

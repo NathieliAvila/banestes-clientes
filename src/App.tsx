@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { carregarDados } from './services/dadosService';
-import type { DadosCarregados } from './types'
+import type { DadosCarregados, Cliente } from './types'
 
 import './App.css'
 import ListaClientes from './components/ListaClientes';
@@ -25,9 +25,18 @@ function App() {
   // Controla qual página da lista está sendo exibida.
   const [pagina, setPagina] = useState(1);
 
+  //Seleciona o Id do cliente ao clicar. Ao mudar de valor, carrega tela de detalhes.
   const [clienteSelecionadoId, setClienteSelecionadoId] = useState<string | null>(null);
 
+  //Clientes que foram cadastrados pelo formulário.
+  const [clientesCadastrados, setClientesCadastrados] = useState<Cliente[]>([]);
 
+  //Novo cliente cadastrado será guardado.
+  function cadastrarCliente(novo: Cliente) {
+    setClientesCadastrados([...clientesCadastrados, novo]);
+    setBusca("");
+    setPagina(Math.ceil((todosClientes.length + 1 ) / POR_PAGINA));
+  }
   // useEffect executa o carregamento dos dados quando o componente é montado. Com [], o efeito roda uma vez.
   useEffect(() => {
     carregarDados().then(resultado => {
@@ -55,18 +64,20 @@ function App() {
     return null;
   }
 
+
+  //Unifica a lista de clientes cadastrados pelo formulário e clientes registrados na planilha.
+  const todosClientes = [...dados.clientes, ...clientesCadastrados];
+
   //Mostra clientes de acordo com o que foi digitado pelo usuário.
-  const clientesFiltrados = filtrarClientes(dados.clientes, busca);
+  const clientesFiltrados = filtrarClientes(todosClientes, busca);
 
   //find retorna o cliente que satisfaz a condição ou undefined.
-  const clienteSelecionado = dados.clientes.find(c => c.id === clienteSelecionadoId);
+  const clienteSelecionado = todosClientes.find(c => c.id === clienteSelecionadoId);
 
   //seleciona contas associadas ao cpf/cnpj do cliente selecionado.
   const contasDoSelecionado = clienteSelecionado ? contasDoCliente(dados.contas, clienteSelecionado.cpfCnpj) : [];
 
   const agenciaDoSelecionado = clienteSelecionado ? agenciaDoCliente(dados.agencias, clienteSelecionado.codigoAgencia) : undefined;
-
-  
 
   //Paginação. Define quantidade de páginas e quais clientes mostrar em cada.
   const totalPaginas = Math.max(1, Math.ceil(clientesFiltrados.length / POR_PAGINA)); // max garante que mostre pelo menos uma página na interface.
@@ -90,7 +101,7 @@ function App() {
         )}
         <p>{clientesFiltrados.length} clientes</p>
 
-        {<FormularioCliente agencias={dados.agencias}/>}
+        {<FormularioCliente agencias={dados.agencias} clientes={todosClientes} aoCadastrar={cadastrarCliente} />}
 
   
 

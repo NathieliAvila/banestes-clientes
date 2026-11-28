@@ -2,6 +2,7 @@ import type { Cliente } from "../types";
 import type { DadosFormulario } from "../schemas/clienteSchema";
 import { normalizarCpfCnpj, paraData, paraNumero, textoOpcional } from "./conversores";
 
+//transforma os dados inseridos no formulário em um Cliente.
 export function dadosParaCliente(dados: DadosFormulario): Cliente {
     return {
         id: crypto.randomUUID(),
@@ -16,7 +17,5 @@ export function dadosParaCliente(dados: DadosFormulario): Cliente {
         patrimonio: paraNumero(dados.patrimonio),
         estadoCivil: dados.estadoCivil,
         codigoAgencia: paraNumero(dados.codigoAgencia)
-
-
     }
 }
