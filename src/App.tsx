@@ -136,7 +136,9 @@ function App() {
         : (<ListaClientes clientes={clientesDaPagina} aoSelecionar={setClienteSelecionadoId} />
         )}
 
-        <p className='contador'>{clientesFiltrados.length} clientes</p>
+        <div className='contador'>
+          <span ><strong>{clientesFiltrados.length}</strong> clientes</span>
+        </div>
 
         <nav className="paginacao" aria-label='Paginação'>
           <button className='botao' disabled={pagina === 1} onClick={() => setPagina(pagina - 1)}>Anterior</button>
