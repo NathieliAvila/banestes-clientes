@@ -23,7 +23,7 @@ interface FormularioClienteProps {
 function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: FormularioClienteProps) {
     const { register, handleSubmit, getValues, formState: { errors }, setError, reset } =
         useForm<DadosFormulario>({ resolver: zodResolver(clienteSchema) });
-        const [novoCliente, setNovoCliente] = useState<Cliente | null>(null);
+    const [novoCliente, setNovoCliente] = useState<Cliente | null>(null);
 
     function aoVoltar() {
         const algoPreenchido = Object.values(getValues()).some(
@@ -77,45 +77,45 @@ function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: Form
                 <div className="campo-formulario">
                     <label htmlFor="nome">Nome</label>
                     <input id="nome" {...register("nome")} />
-                    {errors.nome && <p>{errors.nome.message}</p>}
+                    {errors.nome && <p className="erro" role="alert">{errors.nome.message}</p>}
                 </div>
                 <div className="campo-formulario">
-                    <label htmlFor="nomeSocial">Nome social: </label>
+                    <label htmlFor="nomeSocial">Nome social (opcional): </label>
                     <input id="nomeSocial" {...register("nomeSocial")} />
                 </div>
                 <div className="campo-formulario">
                     <label htmlFor="dataNascimento">Data de nascimento: </label>
                     <input type="date" id="dataNascimento" {...register("dataNascimento")} />
-                    {errors.dataNascimento && <p>{errors.dataNascimento.message}</p>}
+                    {errors.dataNascimento && <p className="erro" role="alert">{errors.dataNascimento.message}</p>}
                 </div>
                 <div className="campo-formulario">
                     <label htmlFor="cpfCnpj">CPF/CNPJ: </label>
                     <input id="cpfCnpj" {...register("cpfCnpj")} />
-                    {errors.cpfCnpj && <p>{errors.cpfCnpj.message}</p>}
+                    {errors.cpfCnpj && <p className="erro" role="alert">{errors.cpfCnpj.message}</p>}
                 </div>
                 <div className="campo-formulario">
-                    <label htmlFor="rg">RG: </label>
+                    <label htmlFor="rg">RG (opcional): </label>
                     <input id="rg" {...register("rg")} />
                 </div>
                 <div className="campo-formulario">
                     <label htmlFor="email">E-mail</label>
                     <input id="email" {...register("email")} />
-                    {errors.email && <p>{errors.email.message}</p>}
+                    {errors.email && <p className="erro" role="alert">{errors.email.message}</p>}
                 </div>
-                <div className="campo-formulario">
+                <div className="campo-formulario campo-largo">
                     <label htmlFor="endereco">Endereço: </label>
                     <input id="endereco" {...register("endereco")} />
-                    {errors.endereco && <p>{errors.endereco.message}</p>}
+                    {errors.endereco && <p className="erro" role="alert">{errors.endereco.message}</p>}
                 </div>
                 <div className="campo-formulario">
                     <label htmlFor="rendaAnual">Renda anual: </label>
                     <input type="number" step="0.01" id="rendaAnual" {...register("rendaAnual")} />
-                    {errors.rendaAnual && <p>{errors.rendaAnual.message}</p>}
+                    {errors.rendaAnual && <p className="erro" role="alert">{errors.rendaAnual.message}</p>}
                 </div>
                 <div className="campo-formulario">
                     <label htmlFor="patrimonio">Patrimônio: </label>
                     <input type="number" step="0.01" id="patrimonio" {...register("patrimonio")} />
-                    {errors.patrimonio && <p>{errors.patrimonio.message}</p>}
+                    {errors.patrimonio && <p className="erro" role="alert">{errors.patrimonio.message}</p>}
                 </div>
                 <div className="campo-formulario">
                     <label htmlFor="estadoCivil">Estado civil: </label>
@@ -125,7 +125,7 @@ function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: Form
                             <option key={opcao} value={opcao}>{opcao}</option>
                         ))}
                     </select>
-                    {errors.estadoCivil && <p>{errors.estadoCivil.message}</p>}
+                    {errors.estadoCivil && <p className="erro" role="alert">{errors.estadoCivil.message}</p>}
                 </div>
                 <div className="campo-formulario">
                     <label htmlFor="codigoAgencia">Agência: </label>
@@ -135,18 +135,19 @@ function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: Form
                         (<option key={agencia.id} value={agencia.codigo}>{agencia.codigo} - {agencia.nome}</option>
                         ))}
                     </select>
-                    {errors.codigoAgencia && <p>{errors.codigoAgencia.message}</p>}
+                    {errors.codigoAgencia && <p className="erro" role="alert">{errors.codigoAgencia.message}</p>}
                 </div>
                 <div className="botao-cadastro">
                     <button className="botao" type="submit">Cadastrar</button>
                 </div>
-                {novoCliente && (
-                    <ResumoCadastro cliente={novoCliente}
+            </form>
+            {novoCliente && (
+                <ResumoCadastro cliente={novoCliente}
                     nomeAgencia={agencias.find(a => a.codigo === novoCliente.codigoAgencia)?.nome ?? "Não informada"}
                     aoConfirmar={confirmarCadastro}
-                    aoCorrigir={() => setNovoCliente(null)}/>
-                )}
-            </form>
+                    aoCorrigir={() => setNovoCliente(null)} />
+            )}
+            <p className="dica">Os campos sem "(opcional)" são obrigatórios.</p>
         </>
     );
 }

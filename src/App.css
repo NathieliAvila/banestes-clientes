@@ -1,4 +1,4 @@
-.topo{
+.topo {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -14,15 +14,19 @@
   background-color: var(--cor-destaque);
 }
 
-.paginacao{
+.paginacao {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   margin-top: var(--espaco);
 }
 
-.estado{
-    text-align: center;
-    padding: 50px;
-    color: var(--cor-texto-suave);
+.estado {
+  text-align: center;
+  padding: 50px;
+  color: var(--cor-texto-suave);
+}
+
+.estado .botao {
+  margin-top: 1rem;
 }

@@ -1,4 +1,4 @@
-import type { DadosCarregados} from "../types";
+import type { DadosCarregados } from "../types";
 import { normalizarAgencias, normalizarClientes, normalizarContas } from "../utils/normalizacao";
 import { buscarCsv, parsearCsv } from "./csvService";
 import { verificarDocumentos, verificarReferencias } from "../utils/relacionamentos";
@@ -8,7 +8,7 @@ const criarURL = (aba: string): string => {
     return `https://docs.google.com/spreadsheets/d/1LkyaeCgiyaIN1IxXnbZQPmVMIcht3PIxMDUXHsvczK0/gviz/tq?tqx=out:csv&sheet=${aba}`;
 }
 
- //Recebe o nome da planilha e a lista de avisos. Devolve a lista com o prefixo.
+//Recebe o nome da planilha e a lista de avisos. Devolve a lista com o prefixo.
 export function comOrigem(origem: string, avisos: string[]): string[] {
     return avisos.map(texto => `${origem} - ${texto}`)
 }
@@ -20,7 +20,7 @@ export async function carregarDados(): Promise<DadosCarregados> {
     const agenciasUrl = criarURL("agencias");
 
     //acessa as três planilhas de uma vez. 
-    const [textoCliente, textoConta, textoAgencia] = await Promise.all([buscarCsv(clientesUrl), buscarCsv(contasUrl), buscarCsv(agenciasUrl)]);         
+    const [textoCliente, textoConta, textoAgencia] = await Promise.all([buscarCsv(clientesUrl), buscarCsv(contasUrl), buscarCsv(agenciasUrl)]);
 
     //Parsing. Converte estruturas CSV (retornadas por buscarCsv) em uma estrutura organizada, com base em regras definidas. 
     const linhasClientes: Record<string, string>[] = parsearCsv(textoCliente);
@@ -41,15 +41,16 @@ export async function carregarDados(): Promise<DadosCarregados> {
         agencias: resultadoAgencias.agencias,
         avisos: [...clientesAviso, ...contasAviso, ...agenciasAviso]
     }
-    
+
     const referenciasAviso = verificarReferencias(dadosTemporarios);
-    const documentosAvisos = comOrigem("Clientes",verificarDocumentos(dadosTemporarios.clientes));
+    const documentosAvisos = comOrigem("Clientes", verificarDocumentos(dadosTemporarios.clientes));
 
 
-    
 
-    return{clientes: resultadoClientes.clientes, contas: resultadoContas.contas, agencias: resultadoAgencias.agencias, avisos: [...dadosTemporarios.avisos, ...referenciasAviso, ...documentosAvisos]
 
-}
+    return {
+        clientes: resultadoClientes.clientes, contas: resultadoContas.contas, agencias: resultadoAgencias.agencias, avisos: [...dadosTemporarios.avisos, ...referenciasAviso, ...documentosAvisos]
+
+    }
 
 }

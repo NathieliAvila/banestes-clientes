@@ -7,9 +7,9 @@ import { iniciais } from "../utils/formatacao";
 interface ListaClientesProps {
     clientes: Cliente[];
     aoSelecionar: (id: string) => void;
-} 
+}
 
-function ListaClientes({clientes, aoSelecionar}: ListaClientesProps) {
+function ListaClientes({ clientes, aoSelecionar }: ListaClientesProps) {
     return (
         <ul className="lista-clientes">
             {clientes.map(cliente => (
@@ -27,10 +27,10 @@ function ListaClientes({clientes, aoSelecionar}: ListaClientesProps) {
                             <span className="cartao-email">{cliente.email}</span>
                         </span>
                         <svg className="seta" viewBox="0 0 24 24" width="20" height="20" fill="none"
-         stroke="currentColor" strokeWidth="2" strokeLinecap="round"
-         strokeLinejoin="round" aria-hidden="true">
-        <polyline points="9 6 15 12 9 18" />
-    </svg>
+                            stroke="currentColor" strokeWidth="2" strokeLinecap="round"
+                            strokeLinejoin="round" aria-hidden="true">
+                            <polyline points="9 6 15 12 9 18" />
+                        </svg>
 
                     </button>
                 </li>

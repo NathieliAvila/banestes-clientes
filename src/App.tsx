@@ -49,6 +49,10 @@ function App() {
     });
   }, []);
 
+  useEffect(() => {
+    window.scroll(0, 0);
+  }, [pagina, clienteSelecionadoId, cadastrando])
+
   //Enquanto dados estão sendo carregados, não exibe clientes.
   if (carregando) {
     return <Layout>
@@ -57,9 +61,14 @@ function App() {
   }
   //Se aconteceu algum erro, mostra a mensagem ao usuário.
   if (erro) {
-    return <Layout> 
-      <p className="estado" role='alert'>{erro}</p>
-    </Layout>
+    return (
+      <Layout>
+        <div className="estado" role='alert'>
+          <p>{erro}</p>
+          <button className="botao" onClick={() => window.location.reload()}>Tentar novamente</button>
+        </div>
+      </Layout>
+    );
   }
   //Se não houver dados disponíveis, interrompe a renderização.
   if (!dados) {
@@ -97,23 +106,23 @@ function App() {
 
   if (clienteSelecionado) {
     return (
-        <Layout>
-          <DetalheCliente cliente={clienteSelecionado} aoVoltar={() => setClienteSelecionadoId(null)} contas={contasDoSelecionado} agencia={agenciaDoSelecionado}
-          />
-        </Layout>
+      <Layout>
+        <DetalheCliente cliente={clienteSelecionado} aoVoltar={() => setClienteSelecionadoId(null)} contas={contasDoSelecionado} agencia={agenciaDoSelecionado}
+        />
+      </Layout>
     );
   }
 
   if (cadastrando) {
     return (
-        <Layout>
-          <FormularioCliente
-            agencias={dados.agencias}
-            clientes={todosClientes}
-            aoCadastrar={cadastrarCliente}
-            aoCancelar={() => setCadastrando(false)}
-          />
-        </Layout>
+      <Layout>
+        <FormularioCliente
+          agencias={dados.agencias}
+          clientes={todosClientes}
+          aoCadastrar={cadastrarCliente}
+          aoCancelar={() => setCadastrando(false)}
+        />
+      </Layout>
     );
   }
 
@@ -124,26 +133,26 @@ function App() {
         <button className='botao' onClick={() => setCadastrando(true)}>Novo cliente</button>
       </div>
 
-        <div className="busca">
-          <label htmlFor="busca">Buscar por nome ou CPF/CNPJ</label>
-          <input id="busca" type="search" value={busca}
-            onChange={evento => { setBusca(evento.target.value); setPagina(1) }} />
-        </div>
+      <div className="busca">
+        <label htmlFor="busca">Buscar por nome ou CPF/CNPJ</label>
+        <input id="busca" type="search" value={busca}
+          onChange={evento => { setBusca(evento.target.value); setPagina(1) }} />
+      </div>
 
-        {clientesFiltrados.length === 0
-        ? (<p className='estado'>Nenhum cliente encontrado</p>) 
+      {clientesFiltrados.length === 0
+        ? (<p className='estado' role='status'>Nenhum cliente encontrado</p>)
         : (<ListaClientes clientes={clientesDaPagina} aoSelecionar={setClienteSelecionadoId} />
         )}
 
-        <div className='contador'>
-          <span ><strong>{clientesFiltrados.length}</strong> clientes</span>
-        </div>
+      <div className='contador' aria-live='polite'>
+        <span ><strong>{clientesFiltrados.length}</strong> clientes</span>
+      </div>
 
-        <nav className="paginacao" aria-label='Paginação'>
-          <button className='botao' disabled={pagina === 1} onClick={() => setPagina(pagina - 1)}>Anterior</button>
-          <p>Página {pagina} de {totalPaginas}</p>
-          <button className='botao' disabled={pagina === totalPaginas} onClick={() => setPagina(pagina + 1)}>Próxima</button>
-        </nav>
+      <nav className="paginacao" aria-label='Paginação'>
+        <button className='botao' disabled={pagina === 1} onClick={() => setPagina(pagina - 1)}>Anterior</button>
+        <p>Página {pagina} de {totalPaginas}</p>
+        <button className='botao' disabled={pagina === totalPaginas} onClick={() => setPagina(pagina + 1)}>Próxima</button>
+      </nav>
     </Layout>
   );
 }

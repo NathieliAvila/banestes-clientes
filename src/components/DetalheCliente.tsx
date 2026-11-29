@@ -25,11 +25,11 @@ function DetalheCliente({ cliente, aoVoltar, contas, agencia }: DetalheClientePr
             <div className="cartao">
                 <dl className="dados">
                     <div className="destaque">
-                        <dt>Renda Anual:</dt>
+                        <dt>Renda Anual</dt>
                         <dd>{formatarMoeda(cliente.rendaAnual)}</dd>
                     </div>
                     <div className="destaque">
-                        <dt>Patrimônio:</dt>
+                        <dt>Patrimônio</dt>
                         <dd>{formatarMoeda(cliente.patrimonio)}</dd>
                     </div>
                     <div>
@@ -37,11 +37,11 @@ function DetalheCliente({ cliente, aoVoltar, contas, agencia }: DetalheClientePr
                         <dd>{cliente.nomeSocial ?? "Não informado"}</dd>
                     </div>
                     <div>
-                        <dt>ID:</dt>
+                        <dt>ID</dt>
                         <dd>{cliente.id}</dd>
                     </div>
-                    <div className={sugestao? "largo" : undefined}>
-                        <dt>CPF/CNPJ:</dt>
+                    <div className={sugestao ? "largo" : undefined}>
+                        <dt>CPF/CNPJ</dt>
                         <dd>{formatarCpfCnpj(cliente.cpfCnpj)}</dd>
                         {sugestao && (
                             <dd>
@@ -51,7 +51,7 @@ function DetalheCliente({ cliente, aoVoltar, contas, agencia }: DetalheClientePr
                                         Este documento possui {cliente.cpfCnpj.length} dígitos. O tamanho esperado é de 11 dígitos para CPF ou 14 dígitos para CNPJ.
                                     </p>
                                     <p>
-                                        Recomenda-se verificar se houve algum erro de digitação ou alguma inconsistência na base de dados, como a perda de zeros a esquerda. Se zeros a esquerda foram perdidos, um possível valor seria <strong>{sugestao}</strong>
+                                        Recomenda-se verificar se houve algum erro de digitação ou alguma inconsistência na base de dados, como a perda de zeros à esquerda. Se zeros à esquerda foram perdidos, um possível valor seria <strong>{sugestao}</strong>
                                     </p>
                                     <p>
                                         Para garantir a confiabilidade das informações, confirme o número correto diretamente com o cliente antes de realizar qualquer alteração.
@@ -61,27 +61,27 @@ function DetalheCliente({ cliente, aoVoltar, contas, agencia }: DetalheClientePr
                         )}
                     </div>
                     <div>
-                        <dt>RG:</dt>
+                        <dt>RG</dt>
                         <dd>{cliente.rg ?? "Não informado"}</dd>
                     </div>
                     <div>
-                        <dt>Data de nascimento:</dt>
+                        <dt>Data de nascimento</dt>
                         <dd>{formatarData(cliente.dataNascimento)}</dd>
                     </div>
                     <div>
-                        <dt>Estado civil:</dt>
+                        <dt>Estado civil</dt>
                         <dd>{cliente.estadoCivil}</dd>
                     </div>
                     <div>
-                        <dt>Email:</dt>
+                        <dt>Email</dt>
                         <dd>{cliente.email}</dd>
                     </div>
                     <div>
-                        <dt>Endereço:</dt>
+                        <dt>Endereço</dt>
                         <dd>{cliente.endereco}</dd>
                     </div>
                     <div>
-                        <dt>Código da agência:</dt>
+                        <dt>Código da agência</dt>
                         <dd>{cliente.codigoAgencia}</dd>
                     </div>
                 </dl>
@@ -94,15 +94,15 @@ function DetalheCliente({ cliente, aoVoltar, contas, agencia }: DetalheClientePr
                     <h3>{rotuloTipo[conta.tipo]}</h3>
                     <dl className="dados">
                         <div>
-                            <dt>Saldo:</dt>
+                            <dt>Saldo</dt>
                             <dd>{formatarMoeda(conta.saldo)}</dd>
                         </div>
                         <div>
-                            <dt>Limite de crédito:</dt>
+                            <dt>Limite de crédito</dt>
                             <dd>{formatarMoeda(conta.limiteCredito)}</dd>
                         </div>
                         <div>
-                            <dt>Crédito disponível:</dt>
+                            <dt>Crédito disponível</dt>
                             <dd>{formatarMoeda(conta.creditoDisponivel)}</dd>
                         </div>
                     </dl>
@@ -114,19 +114,19 @@ function DetalheCliente({ cliente, aoVoltar, contas, agencia }: DetalheClientePr
                 (<div className="cartao">
                     <dl className="dados">
                         <div>
-                            <dt>ID:</dt>
+                            <dt>ID</dt>
                             <dd>{agencia.id}</dd>
                         </div>
                         <div>
-                            <dt>Código:</dt>
+                            <dt>Código</dt>
                             <dd>{agencia.codigo}</dd>
                         </div>
                         <div>
-                            <dt>Nome:</dt>
+                            <dt>Nome</dt>
                             <dd>{agencia.nome}</dd>
                         </div>
                         <div>
-                            <dt>Endereço:</dt>
+                            <dt>Endereço</dt>
                             <dd>{agencia.endereco}</dd>
                         </div>
                     </dl>

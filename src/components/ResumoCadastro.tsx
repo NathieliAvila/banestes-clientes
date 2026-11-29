@@ -11,7 +11,7 @@ interface ResumoCadastroProps {
 
 }
 
-function ResumoCadastro({cliente, nomeAgencia, aoConfirmar, aoCorrigir}: ResumoCadastroProps) {
+function ResumoCadastro({ cliente, nomeAgencia, aoConfirmar, aoCorrigir }: ResumoCadastroProps) {
     const dialogoRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
@@ -21,7 +21,7 @@ function ResumoCadastro({cliente, nomeAgencia, aoConfirmar, aoCorrigir}: ResumoC
     const linhas: [string, string][] = [
         ["Nome", cliente.nome],
         ["Nome social", cliente.nomeSocial ?? "Não informado"],
-        ["CPF/CNPJ",formatarCpfCnpj(cliente.cpfCnpj)],
+        ["CPF/CNPJ", formatarCpfCnpj(cliente.cpfCnpj)],
         ["RG", cliente.rg ?? "Não informado"],
         ["Data de nascimento", formatarData(cliente.dataNascimento)],
         ["Estado civil", cliente.estadoCivil],

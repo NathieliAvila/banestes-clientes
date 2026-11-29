@@ -1,11 +1,11 @@
-import type { Cliente, Agencia, Conta} from "../types";
+import type { Cliente, Agencia, Conta } from "../types";
 import { paraData, paraNumero, textoOpcional, normalizarCpfCnpj } from "./conversores";
 
 export const ESTADOS_CIVIS = ["Solteiro", "Casado", "Viúvo", "Divorciado"] as const;
-type EstadoCivil = (typeof ESTADOS_CIVIS) [number];
+type EstadoCivil = (typeof ESTADOS_CIVIS)[number];
 
 const TIPO_CONTA = ["corrente", "poupanca"] as const;
-type TipoConta = (typeof TIPO_CONTA) [number];
+type TipoConta = (typeof TIPO_CONTA)[number];
 
 
 function textoObrigatorio(valor: string | undefined, nomeDoCampo: string): string {
@@ -40,7 +40,7 @@ function normalizarCliente(linha: Record<string, string>): Cliente {
     };
 }
 
-export function normalizarClientes(linhas: Record<string, string>[]): {clientes: Cliente[], avisos: string[]} {
+export function normalizarClientes(linhas: Record<string, string>[]): { clientes: Cliente[], avisos: string[] } {
     const clientes: Cliente[] = [];
     const avisos: string[] = [];
 
@@ -49,16 +49,16 @@ export function normalizarClientes(linhas: Record<string, string>[]): {clientes:
         try {
             clientes.push(normalizarCliente(linha));
         } catch (error) {
-            const motivo = error instanceof Error ? error.message: String(error);
+            const motivo = error instanceof Error ? error.message : String(error);
             avisos.push(`Linha ${indice + 2}: ${motivo}`);
         }
     });
-    return {clientes, avisos};
+    return { clientes, avisos };
 }
 
 
 function normalizarAgencia(linha: Record<string, string>): Agencia {
-    return{
+    return {
         id: textoObrigatorio(linha.id, "id"),
         codigo: paraNumero(linha.codigo),
         nome: textoObrigatorio(linha.nome, "nome"),
@@ -67,18 +67,18 @@ function normalizarAgencia(linha: Record<string, string>): Agencia {
 
 }
 
-export function normalizarAgencias(linhas: Record<string, string>[]): {agencias: Agencia[], avisos: string[]} {
+export function normalizarAgencias(linhas: Record<string, string>[]): { agencias: Agencia[], avisos: string[] } {
     const agencias: Agencia[] = [];
     const avisos: string[] = [];
     linhas.forEach((linha, indice) => {
         try {
             agencias.push(normalizarAgencia(linha));
         } catch (error) {
-            const motivo = error instanceof Error ? error.message: String(error);
+            const motivo = error instanceof Error ? error.message : String(error);
             avisos.push(`Linha ${indice + 2}: ${motivo}`);
         }
-        });
-    return {agencias, avisos};
+    });
+    return { agencias, avisos };
 }
 
 
@@ -90,7 +90,7 @@ function paraTipoConta(valor: string | undefined): TipoConta {
 }
 
 function normalizarConta(linha: Record<string, string>): Conta {
-    return{
+    return {
         id: textoObrigatorio(linha.id, "id"),
         cpfCnpjCliente: normalizarCpfCnpj(textoObrigatorio(linha.cpfCnpjCliente, "cpfCnpjCliente")),
         tipo: paraTipoConta(linha.tipo),
@@ -100,16 +100,16 @@ function normalizarConta(linha: Record<string, string>): Conta {
     };
 }
 
-export function normalizarContas(linhas: Record<string, string>[]): {contas: Conta[], avisos: string[]} {
+export function normalizarContas(linhas: Record<string, string>[]): { contas: Conta[], avisos: string[] } {
     const contas: Conta[] = [];
     const avisos: string[] = [];
     linhas.forEach((linha, indice) => {
         try {
             contas.push(normalizarConta(linha));
         } catch (error) {
-            const motivo = error instanceof Error ? error.message: String(error);
+            const motivo = error instanceof Error ? error.message : String(error);
             avisos.push(`Linha ${indice + 2}: ${motivo}`);
         }
     });
-    return {contas, avisos};
+    return { contas, avisos };
 }

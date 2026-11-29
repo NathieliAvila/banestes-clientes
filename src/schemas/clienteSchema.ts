@@ -1,4 +1,4 @@
-import {z} from "zod";
+import { z } from "zod";
 import { cpfCnpjTemTamanhoValido, normalizarCpfCnpj, paraData } from "../utils/conversores";
 import { ESTADOS_CIVIS } from "../utils/normalizacao";
 
@@ -6,14 +6,16 @@ import { ESTADOS_CIVIS } from "../utils/normalizacao";
 export const clienteSchema = z.object({
     nome: z.string().trim().min(3, "Informe o nome"),
     nomeSocial: z.string().optional(),
-    dataNascimento: z.string().refine(valor => {try {
-        const data = paraData(valor);
-        if (data > new Date()) return data <= new Date();
-        return true;
-    } catch (error) {
-        return false;
+    dataNascimento: z.string().refine(valor => {
+        try {
+            const data = paraData(valor);
+            if (data > new Date()) return data <= new Date();
+            return true;
+        } catch (error) {
+            return false;
 
-    }}, "Informe uma data nascimento válida."),
+        }
+    }, "Informe uma data nascimento válida."),
     cpfCnpj: z.string().refine(valor => cpfCnpjTemTamanhoValido(normalizarCpfCnpj(valor)), "CPF/CNPJ deve ter 11 ou 14 dígitos."),
     rg: z.string().optional(),
     estadoCivil: z.enum(ESTADOS_CIVIS, "Selecione uma das opções."),

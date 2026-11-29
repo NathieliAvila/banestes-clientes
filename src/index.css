@@ -72,7 +72,7 @@ main {
 
 }
 
-.rodape-conteudo{
+.rodape-conteudo {
   max-width: 960px;
   margin: 0 auto;
   display: grid;
@@ -87,11 +87,11 @@ main {
 
 .rodape a {
   color: white;
-  text-decoration: none;
+  text-decoration: underline;
 }
 
-.rodape a:hover{
-  text-decoration: underline;
+.rodape a:hover {
+  color: var(--cor-destaque);
 }
 
 .rodape-ano {
@@ -167,7 +167,7 @@ select {
 .botao-secundario {
   background-color: transparent;
   color: var(--cor-primaria);
-  
+
 }
 
 .botao-secundario:hover {
@@ -236,6 +236,7 @@ select {
   align-items: center;
   gap: .5rem;
 }
+
 .cartao-nome {
   color: var(--cor-primaria);
   font-size: 1.2rem;
@@ -248,7 +249,8 @@ select {
 
 }
 
-.selo-alerta, .aviso {
+.selo-alerta,
+.aviso {
   background-color: #FFF4E5;
   color: #8A4B00;
   border-radius: 8px;
@@ -257,7 +259,7 @@ select {
 .aviso {
   padding: .4rem .75rem;
   font-size: .9rem;
-  
+
 }
 
 .cartao-email {
@@ -272,6 +274,7 @@ select {
   height: 48px;
   border-radius: 50%;
   color: var(--cor-primaria);
+  background-color: #e3ebfb;
   font-weight: 700;
 }
 
@@ -283,6 +286,7 @@ select {
 .cartao-cliente:hover .seta {
   transform: translateX(3px);
 }
+
 .contador {
   text-align: center;
   margin-top: 12px;
@@ -294,7 +298,7 @@ select {
   gap: .75rem;
 }
 
-.detalhe > .botao {
+.detalhe>.botao {
   justify-self: start;
 }
 
@@ -312,7 +316,7 @@ select {
   font-size: 1.15rem;
 }
 
-.cartao{
+.cartao {
   background-color: white;
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
@@ -364,11 +368,17 @@ select {
   margin-bottom: .5rem;
 }
 
-.aviso p + p {
+.aviso p+p {
   margin-top: .4rem;
 }
 
 /* Tela de formulário */
+
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
 .dialogo {
   margin: auto;
   width: min(92vw, 600px);
@@ -392,6 +402,17 @@ select {
   margin: 1rem 0;
 }
 
+.erro {
+  color: #b42318;
+  font-size: .9rem;
+  margin-top: .25rem;
+}
+
+.dica {
+  color: var(--cor-texto-suave);
+  margin-bottom: .5rem;
+}
+
 @media(min-width: 640px) {
   .dados {
     grid-template-columns: repeat(2, 1fr);
@@ -400,5 +421,21 @@ select {
 
   .dados .largo {
     grid-column: 1 /-1;
+  }
+
+  .formulario {
+    grid-template-columns: repeat(2, 1fr);
+
+  }
+
+  .formulario .campo-largo,
+  .formulario .botao-cadastro {
+    grid-column: 1/-1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }
