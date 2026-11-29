@@ -1,4 +1,6 @@
 import type { Cliente } from "../types";
+import { cpfCnpjTemTamanhoValido } from "../utils/conversores";
+import { formatarCpfCnpj } from "../utils/documentos";
 
 //Define o que um componente de listagem precisa receber para exibir os clientes.
 interface ListaClientesProps {
@@ -13,7 +15,10 @@ function ListaClientes({clientes, aoSelecionar}: ListaClientesProps) {
                 <li key={cliente.id}>
                     <button className="cartao-cliente" onClick={() => aoSelecionar(cliente.id)}>
                         <strong className="cartao-nome">{cliente.nome}</strong>
-                        <span>{cliente.cpfCnpj}</span>
+                        <span>{formatarCpfCnpj(cliente.cpfCnpj)}</span>
+                        {!cpfCnpjTemTamanhoValido(cliente.cpfCnpj) && (
+                            <span className="selo-alerta">Documento incompleto</span>
+                        )}
                         <span>{cliente.email}</span>
                     </button>
                 </li>

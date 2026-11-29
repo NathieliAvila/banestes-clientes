@@ -1,4 +1,5 @@
 import type { Agencia, Cliente, Conta } from "../types";
+import { formatarCpfCnpj, sugerirDocumento } from "../utils/documentos";
 import { formatarData, formatarMoeda } from "../utils/formatacao";
 
 interface DetalheClienteProps {
@@ -14,8 +15,10 @@ const rotuloTipo: Record<Conta["tipo"], string> = {
 };
 
 function DetalheCliente({cliente, aoVoltar, contas, agencia}: DetalheClienteProps) {
+    const sugestao = sugerirDocumento(cliente.cpfCnpj);
     return (
         <section className="detalhe">
+            <button className="botao" onClick={aoVoltar}>Voltar</button>
             <h1>{cliente.nome}</h1>
             <h2>Dados pessoais</h2>
             
@@ -30,7 +33,25 @@ function DetalheCliente({cliente, aoVoltar, contas, agencia}: DetalheClienteProp
                 </div>
                 <div>
                     <dt>CPF/CNPJ:</dt> 
-                    <dd>{cliente.cpfCnpj}</dd></div>
+                    <dd>{formatarCpfCnpj(cliente.cpfCnpj)}</dd>
+                    {sugestao && (
+                        <dd className="aviso">
+                            <span className="titulo-aviso">Documento com quantidade de dígitos divergente</span>
+                            <p>
+                                Este documento possui {cliente.cpfCnpj.length} dígitos. O tamanho esperado é de 11 dígitos para CPF ou 14 dígitos para CNPJ.
+                            </p>
+                            <p>
+                                Recomenda-se verificar se houve alguma inconsistência na formatação (como a perda de zeros a esquerda) ou na digitação do documento na base de dados. 
+                            </p>
+                            <p>
+                                Para garantir a confiabilidade das informações, confirme o número correto diretamente com o cliente antes de realizar qualquer alteração.
+                            </p>
+                            <p>
+                                Se zeros a esquerda foram perdidos, um possível valor seria {sugestao}
+                            </p>
+                        </dd>
+                    )}
+                </div>
                 <div>
                     <dt>RG:</dt> 
                     <dd>{cliente.rg ?? "Não informado"}</dd>
@@ -109,7 +130,6 @@ function DetalheCliente({cliente, aoVoltar, contas, agencia}: DetalheClienteProp
                     </div>
                 </dl>
             </div>)}
-            <button className="botao" onClick={aoVoltar}>Voltar</button>
         </section>
     );
     
