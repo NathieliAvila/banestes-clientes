@@ -124,6 +124,16 @@ select {
   gap: 12px;
 }
 
+.botao-secundario {
+  background-color: transparent;
+  color: var(--cor-primaria);
+  
+}
+
+.botao-secundario:hover {
+  background-color: #e3ebfb;
+  border-color: var(--cor-primaria);
+}
 
 .campo-formulario label {
   font-weight: bolder;
@@ -182,16 +192,96 @@ select {
   margin-top: 12px;
 }
 
+
+
+
 .selo-alerta, .aviso {
   background-color: #FFF4E5;
   color: #8A4B00;
+  padding: .4rem .75rem;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 400;
 
 }
 
 
 /* Tela de detalhes */
+.detalhe {
+  display: grid;
+  gap: .75rem;
+}
+
+.detalhe > .botao {
+  justify-self: start;
+}
+
+.detalhe h1 {
+  color: var(--cor-marinho);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.detalhe h2 {
+  margin-top: .75rem;
+  padding-left: .6rem;
+  border-left: 4px solid var(--cor-destaque);
+  color: var(--cor-marinho);
+  font-size: 1.15rem;
+}
+
+.cartao{
+  background-color: white;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgb(7 40 122 /8%);
+}
+
+.cartao h3 {
+  color: var(--cor-primaria);
+  margin-bottom: .75rem;
+}
+
 .dados {
   display: grid;
   grid-template-columns: 1fr;
+  gap: .9rem 1.5rem;
+
 }
 
+.dados .destaque {
+  background-color: #e3ebfb;
+  border-radius: 8px;
+  padding: .75rem 1rem;
+}
+
+.dados .destaque dd {
+  font-size: 1.25rem;
+  color: var(--cor-marinho);
+}
+
+.dados dt {
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .04rem;
+  color: var(--cor-texto-suave);
+}
+
+.dados dd {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.aviso summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.aviso[open] summary {
+  margin-bottom: .5rem;
+}
+
+.aviso p + p {
+  margin-top: .4rem;
+}
