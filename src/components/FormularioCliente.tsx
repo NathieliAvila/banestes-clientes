@@ -6,7 +6,8 @@ import type { Agencia, Cliente } from "../types";
 import type { DadosFormulario } from "../schemas/clienteSchema";
 import { normalizarCpfCnpj } from "../utils/conversores";
 import { dadosParaCliente, gerarProximoId } from "../utils/formulario";
-
+import { useState } from "react";
+import ResumoCadastro from "./ResumoCadastro";
 
 //Define o que um componente de formulário precisa receber para cadastrar um novo cliente.
 interface FormularioClienteProps {
@@ -22,6 +23,7 @@ interface FormularioClienteProps {
 function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: FormularioClienteProps) {
     const { register, handleSubmit, getValues, formState: { errors }, setError, reset } =
         useForm<DadosFormulario>({ resolver: zodResolver(clienteSchema) });
+        const [novoCliente, setNovoCliente] = useState<Cliente | null>(null);
 
     function aoVoltar() {
         const algoPreenchido = Object.values(getValues()).some(
@@ -55,7 +57,12 @@ function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: Form
             return;
         }
 
-        aoCadastrar(dadosParaCliente(dados, gerarProximoId(clientes)));
+        setNovoCliente(dadosParaCliente(dados, gerarProximoId(clientes)));
+    }
+
+    function confirmarCadastro() {
+        if (novoCliente === null) return;
+        aoCadastrar(novoCliente);
         reset();
     }
 
@@ -133,6 +140,12 @@ function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: Form
                 <div className="botao-cadastro">
                     <button className="botao" type="submit">Cadastrar</button>
                 </div>
+                {novoCliente && (
+                    <ResumoCadastro cliente={novoCliente}
+                    nomeAgencia={agencias.find(a => a.codigo === novoCliente.codigoAgencia)?.nome ?? "Não informada"}
+                    aoConfirmar={confirmarCadastro}
+                    aoCorrigir={() => setNovoCliente(null)}/>
+                )}
             </form>
         </>
     );
