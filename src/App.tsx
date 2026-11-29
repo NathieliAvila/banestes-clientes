@@ -8,6 +8,7 @@ import { filtrarClientes } from './utils/busca';
 import DetalheCliente from './components/DetalheCliente';
 import { contasDoCliente, agenciaDoCliente } from './utils/relacionamentos';
 import FormularioCliente from './components/FormularioCliente';
+import Layout from './components/Layout';
 
 //Define quantos clientes serão mostrados por página. Manter constante evita repetir o número 10 no código.
 const POR_PAGINA = 10;
@@ -50,11 +51,15 @@ function App() {
 
   //Enquanto dados estão sendo carregados, não exibe clientes.
   if (carregando) {
-    return <p>Carregando dados..</p>;
+    return <Layout>
+      <p className="estado" role='status'>Carregando dados...</p>
+    </Layout>
   }
   //Se aconteceu algum erro, mostra a mensagem ao usuário.
   if (erro) {
-    return <p>{erro}</p>;
+    return <Layout> 
+      <p className="estado" role='alert'>{erro}</p>
+    </Layout>
   }
   //Se não houver dados disponíveis, interrompe a renderização.
   if (!dados) {
@@ -93,35 +98,39 @@ function App() {
 
   if (clienteSelecionado) {
     return (
-      <main>
-        <DetalheCliente cliente={clienteSelecionado} aoVoltar={() => setClienteSelecionadoId(null)} contas={contasDoSelecionado} agencia={agenciaDoSelecionado}
-        />
-      </main>
+      <>
+        <Layout>
+          <DetalheCliente cliente={clienteSelecionado} aoVoltar={() => setClienteSelecionadoId(null)} contas={contasDoSelecionado} agencia={agenciaDoSelecionado}
+          />
+        </Layout>
+      </>
     );
   }
 
   if (cadastrando) {
     return (
-      <main>
-        <h1>Novo cliente</h1>
-        <FormularioCliente
-          agencias={dados.agencias}
-          clientes={todosClientes}
-          aoCadastrar={cadastrarCliente}
-          aoCancelar={() => setCadastrando(false)}
-        />
-      </main>
+      <>
+        <Layout>
+          <h1>Novo cliente</h1>
+          <FormularioCliente
+            agencias={dados.agencias}
+            clientes={todosClientes}
+            aoCadastrar={cadastrarCliente}
+            aoCancelar={() => setCadastrando(false)}
+          />
+        </Layout>
+      </>
     );
   }
 
   return (
-    <>
+    <Layout>
       <header className='topo'>
         <h1>Clientes</h1>
         <button className='botao' onClick={() => setCadastrando(true)}>Novo cliente</button>
       </header>
       
-      <main>
+      <>
         <div className="busca">
           <label htmlFor="busca">Buscar por nome ou CPF/CNPJ</label>
           <input id="busca" type="search" value={busca}
@@ -140,8 +149,8 @@ function App() {
           <p>Página {pagina} de {totalPaginas}</p>
           <button className='botao' disabled={pagina === totalPaginas} onClick={() => setPagina(pagina + 1)}>Próxima</button>
         </nav>
-      </main>
-    </>
+      </>
+    </Layout>
   );
 }
 

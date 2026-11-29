@@ -1,9 +1,8 @@
 :root {
-  --cor-primaria: #140CF2;
-  --cor-primaria-escura: #0600af;
-  --cor-botao: #3266A0;
-  --cor-destaque: #03A60E;
-  --cor-fundo: #f5f6fb;
+  --cor-primaria: #0A3CB0;
+  --cor-marinho: #07287A;
+  --cor-destaque: #4CAF32;
+  --cor-fundo: #EEF3FC;
   --cor-texto: #1c1d2b;
   --cor-texto-suave: #5b5e73;
   --cor-borda: #dcdeea;
@@ -42,28 +41,31 @@ input, select, button {
 
 input, select {
   width: 100%;
-  padding: 2px;
+  padding: .6rem;
   border: 1px solid var(--cor-borda);
   border-radius: 5px;
   background-color: white;
 }
 
 .botao{
-  background-color: var(--cor-botao);
+  background-color: var(--cor-marinho);
   color: white;
+  border: 1px solid var(--cor-primaria);
   border-radius: 4px;
   min-height: 40px;
-  padding: 4px;
+  padding: 0 1.25rem;
 }
 
 .botao:hover{
   background-color: var(--cor-destaque);
+  border: 1px solid var(--cor-destaque);
   cursor: pointer;
   
 }
 
 .botao:disabled{
   background-color: #3265a0af;
+  border: 0;
   cursor: not-allowed;
 }
 
@@ -73,6 +75,14 @@ input, select {
   align-items: center;
   margin-bottom: var(--espaco);
   padding: 12px;
+}
+
+.topo h1::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  background-color: var(--cor-destaque);
 }
 
 .lista-clientes{
@@ -90,13 +100,15 @@ input, select {
   color: inherit;
   background-color: white;
   border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 0 1.25rem;
   display: grid;
   gap: 2px;
 
 }
 
 .cartao-cliente:hover{
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--cor-primaria);
   box-shadow: 0 4px 12px rgb(0 0 0/12%);
   transition: .3s;
   cursor: pointer;
@@ -116,4 +128,12 @@ input, select {
   display: flex;
   justify-content: space-between;
   margin-top: var(--espaco);
+}
+
+.cabecalho {
+  background-color: var(--cor-marinho);
+  display: flex;
+  align-items: center;
+  color: white;
+  background: linear-gradient(110deg, #07287A 0 40%, #0A3CB0 50%, #4CAF32 100%);
 }
