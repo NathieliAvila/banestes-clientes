@@ -63,14 +63,54 @@ main {
 }
 
 
-
+/* Rodapé */
 .rodape {
   background-color: var(--cor-marinho);
   color: white;
   padding: 1.25rem;
+  border-top: 4px solid var(--cor-destaque);
 
 }
 
+.rodape-conteudo{
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  gap: .4rem;
+  font-size: .9rem;
+}
+
+.rodape-titulo {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.rodape a {
+  color: white;
+  text-decoration: none;
+}
+
+.rodape a:hover{
+  text-decoration: underline;
+}
+
+.rodape-ano {
+  opacity: .8;
+}
+
+/* Leitor de tela consegue ver */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+
+}
 
 /* Campos de entrada */
 input,

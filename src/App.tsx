@@ -97,18 +97,15 @@ function App() {
 
   if (clienteSelecionado) {
     return (
-      <>
         <Layout>
           <DetalheCliente cliente={clienteSelecionado} aoVoltar={() => setClienteSelecionadoId(null)} contas={contasDoSelecionado} agencia={agenciaDoSelecionado}
           />
         </Layout>
-      </>
     );
   }
 
   if (cadastrando) {
     return (
-      <>
         <Layout>
           <h1>Novo cliente</h1>
           <FormularioCliente
@@ -118,7 +115,6 @@ function App() {
             aoCancelar={() => setCadastrando(false)}
           />
         </Layout>
-      </>
     );
   }
 
@@ -128,8 +124,7 @@ function App() {
         <h1>Clientes</h1>
         <button className='botao' onClick={() => setCadastrando(true)}>Novo cliente</button>
       </div>
-      
-      <>
+
         <div className="busca">
           <label htmlFor="busca">Buscar por nome ou CPF/CNPJ</label>
           <input id="busca" type="search" value={busca}
@@ -148,7 +143,6 @@ function App() {
           <p>Página {pagina} de {totalPaginas}</p>
           <button className='botao' disabled={pagina === totalPaginas} onClick={() => setPagina(pagina + 1)}>Próxima</button>
         </nav>
-      </>
     </Layout>
   );
 }
