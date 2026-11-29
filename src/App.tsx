@@ -107,7 +107,6 @@ function App() {
   if (cadastrando) {
     return (
         <Layout>
-          <h1>Novo cliente</h1>
           <FormularioCliente
             agencias={dados.agencias}
             clientes={todosClientes}
