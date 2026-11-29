@@ -285,3 +285,14 @@ select {
 .aviso p + p {
   margin-top: .4rem;
 }
+
+@media(min-width: 640px) {
+  .dados {
+    grid-template-columns: repeat(2, 1fr);
+
+  }
+
+  .dados .largo {
+    grid-column: 1 /-1;
+  }
+}
