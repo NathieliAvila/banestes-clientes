@@ -118,17 +118,29 @@ select {
   padding: 0;
   display: grid;
   gap: 12px;
-  margin-top: 1rem;
+  margin: 1rem;
 
 }
 
+.busca{
+  margin: 0 1rem;
+}
+
+.busca label {
+  font-weight: bolder;
+}
+
+.campo-formulario label {
+  font-weight: bolder;
+}
 .cartao-cliente {
   width: 100%;
+  font: inherit;
   text-align: left;
   color: inherit;
   background-color: white;
   border: 1px solid var(--cor-borda);
-  border-radius: 8px;
+  border-radius: var(--raio);
   padding: 0 1.25rem;
   display: grid;
   gap: 2px;
@@ -145,6 +157,7 @@ select {
 
 .cartao-nome {
   color: var(--cor-primaria);
+  font-size: 1.2rem;
 }
 
 .contador {
