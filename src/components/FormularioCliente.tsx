@@ -50,7 +50,7 @@ function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: Form
     return (
 
         //handleSubmit valida primeiro e depois chama a função aoEnviar.
-        <form onSubmit={handleSubmit(aoEnviar)}>
+        <form className="formulario" onSubmit={handleSubmit(aoEnviar)}>
             <div className="campo-formulario">
                 <label htmlFor="nome">Nome</label>
                 <input id="nome" {...register("nome")} />

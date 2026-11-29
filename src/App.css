@@ -1,16 +1,3 @@
-:root {
-  --cor-primaria: #0A3CB0;
-  --cor-marinho: #07287A;
-  --cor-destaque: #4CAF32;
-  --cor-fundo: #EEF3FC;
-  --cor-texto: #1c1d2b;
-  --cor-texto-suave: #5b5e73;
-  --cor-borda: #dcdeea;
-  --raio: 12px;
-  --espaco: 1rem;
-
-}
-
 .topo{
   display: flex;
   justify-content: space-between;

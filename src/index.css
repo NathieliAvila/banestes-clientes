@@ -167,3 +167,8 @@ select {
 }
 
 
+/* Tela de detalhes */
+.dados {
+  display: grid;
+  grid-template-columns: 1fr;
+}

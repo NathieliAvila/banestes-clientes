@@ -6,9 +6,9 @@ function Layout({children}: LayoutProps) {
     return (
         <>
         <header className="cabecalho"><p className="marca">Sistema bancário</p></header>
-        {children}
+        <main>{children}</main>
         <footer className="rodape">
-            @2025
+            <p>©{new Date().getFullYear()}</p>
         </footer>
         </>
     )
