@@ -7,7 +7,9 @@ function Layout({children}: LayoutProps) {
         <>
         <header className="cabecalho"><p className="marca">Sistema bancário</p></header>
         {children}
-        <footer className="rodape"></footer>
+        <footer className="rodape">
+            @2025
+        </footer>
         </>
     )
 }

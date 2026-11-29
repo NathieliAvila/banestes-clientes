@@ -66,7 +66,6 @@ function App() {
     return null;
   }
 
-
   //Unifica a lista de clientes cadastrados pelo formulário e clientes registrados na planilha.
   const todosClientes = [...dados.clientes, ...clientesCadastrados];
 
@@ -125,10 +124,10 @@ function App() {
 
   return (
     <Layout>
-      <header className='topo'>
+      <div className='topo'>
         <h1>Clientes</h1>
         <button className='botao' onClick={() => setCadastrando(true)}>Novo cliente</button>
-      </header>
+      </div>
       
       <>
         <div className="busca">

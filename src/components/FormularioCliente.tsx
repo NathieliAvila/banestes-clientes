@@ -51,61 +51,84 @@ function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: Form
 
         //handleSubmit valida primeiro e depois chama a função aoEnviar.
         <form onSubmit={handleSubmit(aoEnviar)}>
-            <label htmlFor="nome">Nome</label>
-            <input id="nome" {...register("nome")} />
-            {errors.nome && <p>{errors.nome.message}</p>}
+            <div className="campo-formulario">
+                <label htmlFor="nome">Nome</label>
+                <input id="nome" {...register("nome")} />
+                {errors.nome && <p>{errors.nome.message}</p>}
+            </div>
 
-            <label htmlFor="nomeSocial">Nome social: </label>
-            <input id="nomeSocial" {...register("nomeSocial")} />
+            <div className="campo-formulario">
+                <label htmlFor="nomeSocial">Nome social: </label>
+                <input id="nomeSocial" {...register("nomeSocial")} />
+            </div>
 
-            <label htmlFor="dataNascimento">Data de nascimento: </label>
-            <input type="date" id="dataNascimento" {...register("dataNascimento")} />
-            {errors.dataNascimento && <p>{errors.dataNascimento.message}</p>}
+            <div className="campo-formulario">
+                <label htmlFor="dataNascimento">Data de nascimento: </label>
+                <input type="date" id="dataNascimento" {...register("dataNascimento")} />
+                {errors.dataNascimento && <p>{errors.dataNascimento.message}</p>}
+            </div>
 
-            <label htmlFor="cpfCnpj">CPF/CNPJ: </label>
-            <input id="cpfCnpj" {...register("cpfCnpj")} />
-            {errors.cpfCnpj && <p>{errors.cpfCnpj.message}</p>}
+            <div className="campo-formulario">
+                <label htmlFor="cpfCnpj">CPF/CNPJ: </label>
+                <input id="cpfCnpj" {...register("cpfCnpj")} />
+                {errors.cpfCnpj && <p>{errors.cpfCnpj.message}</p>}
+            </div>
 
-            <label htmlFor="rg">RG: </label>
-            <input id="rg" {...register("rg")} />
+            <div className="campo-formulario">
+                <label htmlFor="rg">RG: </label>
+                <input id="rg" {...register("rg")} />
+            </div>
 
-            <label htmlFor="email">E-mail</label>
-            <input id="email" {...register("email")} />
-            {errors.email && <p>{errors.email.message}</p>}
+            <div className="campo-formulario">
+                <label htmlFor="email">E-mail</label>
+                <input id="email" {...register("email")} />
+                {errors.email && <p>{errors.email.message}</p>}
+            </div>
 
-            <label htmlFor="endereco">Endereço: </label>
-            <input id="endereco" {...register("endereco")} />
-            {errors.endereco && <p>{errors.endereco.message}</p>}
+            <div className="campo-formulario">
+                <label htmlFor="endereco">Endereço: </label>
+                <input id="endereco" {...register("endereco")} />
+                {errors.endereco && <p>{errors.endereco.message}</p>}
+            </div>
 
-            <label htmlFor="rendaAnual">Renda anual: </label>
-            <input type="number" step="0.01" id="rendaAnual" {...register("rendaAnual")} />
-            {errors.rendaAnual && <p>{errors.rendaAnual.message}</p>}
+            <div className="campo-formulario">
+                <label htmlFor="rendaAnual">Renda anual: </label>
+                <input type="number" step="0.01" id="rendaAnual" {...register("rendaAnual")} />
+                {errors.rendaAnual && <p>{errors.rendaAnual.message}</p>}
+            </div>
 
-            <label htmlFor="patrimonio">Patrimônio: </label>
-            <input type="number" step="0.01" id="patrimonio" {...register("patrimonio")} />
-            {errors.patrimonio && <p>{errors.patrimonio.message}</p>}
+            <div className="campo-formulario">
+                <label htmlFor="patrimonio">Patrimônio: </label>
+                <input type="number" step="0.01" id="patrimonio" {...register("patrimonio")} />
+                {errors.patrimonio && <p>{errors.patrimonio.message}</p>}
+            </div>
 
-            <label htmlFor="estadoCivil">Estado civil: </label>
-            <select id="estadoCivil" {...register("estadoCivil")}>
-                <option value="">Selecione</option>
-                {ESTADOS_CIVIS.map(opcao => (
-                    <option key={opcao} value={opcao}>{opcao}</option>
-                ))}
-            </select>
-            {errors.estadoCivil && <p>{errors.estadoCivil.message}</p>}
+            <div className="campo-formulario">
+                <label htmlFor="estadoCivil">Estado civil: </label>
+                <select id="estadoCivil" {...register("estadoCivil")}>
+                    <option value="">Selecione</option>
+                    {ESTADOS_CIVIS.map(opcao => (
+                        <option key={opcao} value={opcao}>{opcao}</option>
+                    ))}
+                </select>
+                {errors.estadoCivil && <p>{errors.estadoCivil.message}</p>}
+            </div>
 
-            <label htmlFor="codigoAgencia">Agência: </label>
-            <select id="codigoAgencia" {...register("codigoAgencia")}>
-                <option value="">Selecione</option>
-                {agencias.map(agencia =>
-                (<option key={agencia.id} value={agencia.codigo}>{agencia.codigo} - {agencia.nome}</option>
-                ))}
-            </select>
+            <div className="campo-formulario">
+                <label htmlFor="codigoAgencia">Agência: </label>
+                <select id="codigoAgencia" {...register("codigoAgencia")}>
+                    <option value="">Selecione</option>
+                    {agencias.map(agencia =>
+                    (<option key={agencia.id} value={agencia.codigo}>{agencia.codigo} - {agencia.nome}</option>
+                    ))}
+                </select>
+                {errors.codigoAgencia && <p>{errors.codigoAgencia.message}</p>}
+            </div>
 
-            {errors.codigoAgencia && <p>{errors.codigoAgencia.message}</p>}
-
-            <button type="button" onClick={aoCancelar}>Cancelar</button>
-            <button type="submit">Cadastrar</button>
+            <div className="botao-cadastro">
+                <button className="botao" type="button" onClick={aoCancelar}>Cancelar</button>
+                <button className="botao" type="submit">Cadastrar</button>
+            </div>
 
         </form>
     );

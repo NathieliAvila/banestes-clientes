@@ -11,7 +11,7 @@ interface DetalheClienteProps {
 function DetalheCliente({cliente, aoVoltar, contas, agencia}: DetalheClienteProps) {
     return (
         <section>
-            <button onClick={aoVoltar}>Voltar</button>
+            <h1>Informações sobre cliente</h1>
             <h2>{cliente.nome}</h2>
             <p>Nome social: {cliente.nomeSocial ?? "Não informado"}</p>
             <p>ID: {cliente.id}</p>
@@ -41,7 +41,7 @@ function DetalheCliente({cliente, aoVoltar, contas, agencia}: DetalheClienteProp
                 <p>Nome: {agencia.nome}</p>
                 <p>Endereço: {agencia.endereco}</p>
             </div>)}
-           
+            <button className="botao" onClick={aoVoltar}>Voltar</button>
         </section>
     );
     

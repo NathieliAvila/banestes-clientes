@@ -11,43 +11,80 @@
 
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
+  font-family: system-ui, sans-serif;
 }
 
 body {
-  font-family: system-ui, sans-serif;
   background-color: var(--cor-fundo);
   color: var(--cor-texto);
   line-height: 1.5;
 }
 
-main {
-  max-width: 960px;
-  padding: var(--espaco);
-  margin: auto;
+.cabecalho {
+  background: linear-gradient(110deg, #07287A 0 60%, #0A3CB0 60% 85%, #4CAF32 85%);
+  display: flex;
+  align-items: center;
+  color: white;
+  padding: 1.25rem;
+  font-weight: bolder;
 }
 
-:focus-visible{
+.marca {
+  font-size: 2rem;
+
+}
+
+main {
+  max-width: 960px;
+  width: 100%;
+  padding: var(--espaco);
+  margin: auto;
+  flex: 1;
+}
+
+.rodape{
+  background-color: var(--cor-marinho);
+  color: white;
+  padding: 1.25rem;
+  
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+:focus-visible {
   outline: 2px solid var(--cor-primaria);
   outline-offset: 2px;
 }
 
-input, select, button {
+input,
+select,
+button {
   font: inherit;
 
 }
 
-input, select {
+input,
+select {
   width: 100%;
   padding: .6rem;
   border: 1px solid var(--cor-borda);
-  border-radius: 5px;
+  border-radius: 8px;
   background-color: white;
 }
 
-.botao{
+.campo-formulario{
+  margin: 12px;
+}
+.botao {
   background-color: var(--cor-marinho);
   color: white;
   border: 1px solid var(--cor-primaria);
@@ -56,36 +93,27 @@ input, select {
   padding: 0 1.25rem;
 }
 
-.botao:hover{
+.botao:hover {
   background-color: var(--cor-destaque);
   border: 1px solid var(--cor-destaque);
   cursor: pointer;
-  
+
 }
 
-.botao:disabled{
+.botao:disabled {
   background-color: #3265a0af;
   border: 0;
   cursor: not-allowed;
 }
 
-.topo{
+.botao-cadastro {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: var(--espaco);
-  padding: 12px;
+  justify-content: flex-end;
+  margin: var(--espaco);
+  gap: 12px;
 }
 
-.topo h1::before {
-  content: "";
-  display: block;
-  width: 48px;
-  height: 4px;
-  background-color: var(--cor-destaque);
-}
-
-.lista-clientes{
+.lista-clientes {
   list-style: none;
   padding: 0;
   display: grid;
@@ -94,7 +122,7 @@ input, select {
 
 }
 
-.cartao-cliente{
+.cartao-cliente {
   width: 100%;
   text-align: left;
   color: inherit;
@@ -107,7 +135,7 @@ input, select {
 
 }
 
-.cartao-cliente:hover{
+.cartao-cliente:hover {
   border: 1px solid var(--cor-primaria);
   box-shadow: 0 4px 12px rgb(0 0 0/12%);
   transition: .3s;
@@ -115,25 +143,14 @@ input, select {
 
 }
 
-.cartao-nome{
+.cartao-nome {
   color: var(--cor-primaria);
 }
 
-.contador{
+.contador {
   display: flex;
   justify-content: space-around;
   margin-top: 12px;
 }
-.paginacao{
-  display: flex;
-  justify-content: space-between;
-  margin-top: var(--espaco);
-}
 
-.cabecalho {
-  background-color: var(--cor-marinho);
-  display: flex;
-  align-items: center;
-  color: white;
-  background: linear-gradient(110deg, #07287A 0 40%, #0A3CB0 50%, #4CAF32 100%);
-}
+
