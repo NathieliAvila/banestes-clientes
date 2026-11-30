@@ -19,7 +19,6 @@ export async function carregarDados(): Promise<DadosCarregados> {
     const contasUrl = criarURL("contas");
     const agenciasUrl = criarURL("agencias");
 
-    //acessa as três planilhas de uma vez. 
     const [textoCliente, textoConta, textoAgencia] = await Promise.all([buscarCsv(clientesUrl), buscarCsv(contasUrl), buscarCsv(agenciasUrl)]);
 
     //Parsing. Converte estruturas CSV (retornadas por buscarCsv) em uma estrutura organizada, com base em regras definidas. 
@@ -45,12 +44,7 @@ export async function carregarDados(): Promise<DadosCarregados> {
     const referenciasAviso = verificarReferencias(dadosTemporarios);
     const documentosAvisos = comOrigem("Clientes", verificarDocumentos(dadosTemporarios.clientes));
 
-
-
-
     return {
         clientes: resultadoClientes.clientes, contas: resultadoContas.contas, agencias: resultadoAgencias.agencias, avisos: [...dadosTemporarios.avisos, ...referenciasAviso, ...documentosAvisos]
-
     }
-
 }

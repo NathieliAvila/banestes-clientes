@@ -7,7 +7,6 @@ type EstadoCivil = (typeof ESTADOS_CIVIS)[number];
 const TIPO_CONTA = ["corrente", "poupanca"] as const;
 type TipoConta = (typeof TIPO_CONTA)[number];
 
-
 function textoObrigatorio(valor: string | undefined, nomeDoCampo: string): string {
     if (valor === undefined || valor.trim() === "") throw new Error(`Campo obrigatório vazio: ${nomeDoCampo}`);
     return valor.trim();
@@ -44,7 +43,7 @@ export function normalizarClientes(linhas: Record<string, string>[]): { clientes
     const clientes: Cliente[] = [];
     const avisos: string[] = [];
 
-    //Normaliza todas as linhas. Adiciona linha a 'avisos' caso haja algo errado.
+    //Normaliza todas as linhas. Adiciona linha a 'avisos' caso exista algo errado.
     linhas.forEach((linha, indice) => {
         try {
             clientes.push(normalizarCliente(linha));
@@ -55,7 +54,6 @@ export function normalizarClientes(linhas: Record<string, string>[]): { clientes
     });
     return { clientes, avisos };
 }
-
 
 function normalizarAgencia(linha: Record<string, string>): Agencia {
     return {
@@ -80,7 +78,6 @@ export function normalizarAgencias(linhas: Record<string, string>[]): { agencias
     });
     return { agencias, avisos };
 }
-
 
 function paraTipoConta(valor: string | undefined): TipoConta {
     const limpo = valor?.trim().toLowerCase();

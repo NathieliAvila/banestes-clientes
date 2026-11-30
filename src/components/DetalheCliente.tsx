@@ -87,7 +87,6 @@ function DetalheCliente({ cliente, aoVoltar, contas, agencia }: DetalheClientePr
                 </dl>
             </div>
 
-
             <h2>Contas</h2>
             {contas.length === 0 ? (<p className="estado">Nenhuma conta</p>) : contas.map(conta => (
                 (<div key={conta.id} className="cartao">
@@ -133,7 +132,5 @@ function DetalheCliente({ cliente, aoVoltar, contas, agencia }: DetalheClientePr
                 </div>)}
         </section>
     );
-
 }
-
 export default DetalheCliente;

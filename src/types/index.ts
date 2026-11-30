@@ -30,7 +30,6 @@ export interface Agencia {
 
 }
 
-
 export interface DadosCarregados {
     clientes: Cliente[], contas: Conta[], agencias: Agencia[], avisos: string[]
 }

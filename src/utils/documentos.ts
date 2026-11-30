@@ -1,7 +1,4 @@
 import { cpfCnpjTemTamanhoValido } from "./conversores";
-// A planilha possui alguns cpfCnpj com menos de 11 ou 14 números. Provavelmente os zeros à esquerda foram perdidos em algum momento. 
-
-// Para não alterar diretamente os dados, decidi mudar apenas a exibição, mantendo os dados originais inalterados, mas com aviso sobre o tamanho.
 
 //Formata CPF/CNPJ para exibição. O valor guardado continua o mesmo.
 export function formatarCpfCnpj(digitos: string): string {

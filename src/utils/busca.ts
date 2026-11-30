@@ -1,7 +1,6 @@
 import type { Cliente } from "../types";
 
-
-/* Tira acentos e maíusculas, para comparar sem se importar com a grafia*/
+/* Tira acentos e maíusculas, para comparar sem se importar com a gráfia*/
 function simplificar(texto: string): string {
     return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 }

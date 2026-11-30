@@ -11,9 +11,9 @@ export const clienteSchema = z.object({
             const data = paraData(valor);
             if (data > new Date()) return data <= new Date();
             return true;
+            
         } catch (error) {
             return false;
-
         }
     }, "Informe uma data nascimento válida."),
     cpfCnpj: z.string().refine(valor => cpfCnpjTemTamanhoValido(normalizarCpfCnpj(valor)), "CPF/CNPJ deve ter 11 ou 14 dígitos."),
@@ -22,11 +22,9 @@ export const clienteSchema = z.object({
     email: z.email("E-mail inválido"),
     endereco: z.string().trim().min(1, "Preencha o campo de endereço, por favor."),
     rendaAnual: z.string().refine(
-        valor => valor.trim() !== "" && !Number.isNaN(Number(valor)) && Number(valor) >= 0, "Informe um valor maior ou igual a zero."
-    ),
+        valor => valor.trim() !== "" && !Number.isNaN(Number(valor)) && Number(valor) >= 0, "Informe um valor maior ou igual a zero."),
     patrimonio: z.string().refine(
-        valor => valor.trim() !== "" && !Number.isNaN(Number(valor)) && Number(valor) >= 0, "Informe um valor maior ou igual a zero."
-    ),
+        valor => valor.trim() !== "" && !Number.isNaN(Number(valor)) && Number(valor) >= 0, "Informe um valor maior ou igual a zero."),
     codigoAgencia: z.string().min(1, "Selecione uma agência.")
 });
 

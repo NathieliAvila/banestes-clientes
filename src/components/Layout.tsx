@@ -25,7 +25,7 @@ function Layout({ children }: LayoutProps) {
                 </div>
             </footer>
         </>
-    )
+    );
 }
 
 export default Layout;

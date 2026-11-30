@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { carregarDados } from './services/dadosService';
 import type { DadosCarregados, Cliente } from './types'
-
 import './App.css'
 import ListaClientes from './components/ListaClientes';
 import { filtrarClientes } from './utils/busca';
@@ -10,9 +9,8 @@ import { contasDoCliente, agenciaDoCliente } from './utils/relacionamentos';
 import FormularioCliente from './components/FormularioCliente';
 import Layout from './components/Layout';
 
-//Define quantos clientes serão mostrados por página. Manter constante evita repetir o número 10 no código.
+//Quantos clientes serão mostrados por página.
 const POR_PAGINA = 10;
-
 
 function App() {
 
@@ -34,7 +32,6 @@ function App() {
 
   const [cadastrando, setCadastrando] = useState(false);
 
-
   // useEffect executa o carregamento dos dados quando o componente é montado. Com [], o efeito roda uma vez.
   useEffect(() => {
     carregarDados().then(resultado => {
@@ -53,13 +50,13 @@ function App() {
     window.scroll(0, 0);
   }, [pagina, clienteSelecionadoId, cadastrando])
 
-  //Enquanto dados estão sendo carregados, não exibe clientes.
+
   if (carregando) {
     return <Layout>
       <p className="estado" role='status'>Carregando dados...</p>
     </Layout>
   }
-  //Se aconteceu algum erro, mostra a mensagem ao usuário.
+ 
   if (erro) {
     return (
       <Layout>
@@ -90,7 +87,7 @@ function App() {
   const agenciaDoSelecionado = clienteSelecionado ? agenciaDoCliente(dados.agencias, clienteSelecionado.codigoAgencia) : undefined;
 
   //Paginação. Define quantidade de páginas e quais clientes mostrar em cada.
-  const totalPaginas = Math.max(1, Math.ceil(clientesFiltrados.length / POR_PAGINA)); // max garante que mostre pelo menos uma página na interface.
+  const totalPaginas = Math.max(1, Math.ceil(clientesFiltrados.length / POR_PAGINA)); 
   const inicio = (pagina - 1) * POR_PAGINA;
   const clientesDaPagina = clientesFiltrados.slice(inicio, inicio + POR_PAGINA);
 
@@ -103,7 +100,6 @@ function App() {
   }
 
   //RENDERIZAÇÃO DA INTERFACE
-
   if (clienteSelecionado) {
     return (
       <Layout>
@@ -156,5 +152,4 @@ function App() {
     </Layout>
   );
 }
-
 export default App

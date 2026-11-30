@@ -18,22 +18,18 @@ interface FormularioClienteProps {
 
 }
 
-
-
 function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: FormularioClienteProps) {
-    const { register, handleSubmit, getValues, formState: { errors }, setError, reset } =
-        useForm<DadosFormulario>({ resolver: zodResolver(clienteSchema) });
+    const { register, handleSubmit, getValues, formState: { errors }, setError, reset } = useForm<DadosFormulario>({ resolver: zodResolver(clienteSchema) });
+
     const [novoCliente, setNovoCliente] = useState<Cliente | null>(null);
 
     function aoVoltar() {
         const algoPreenchido = Object.values(getValues()).some(
             valor => typeof valor === "string" && valor.trim() !== ""
-
         );
 
         const pode = !algoPreenchido || window.confirm("Você preencheu alguns campos. Deseja descartar os dados e voltar?");
         if (pode) aoCancelar();
-
     }
 
     function aoEnviar(dados: DadosFormulario) {
@@ -66,12 +62,11 @@ function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: Form
         reset();
     }
 
-
     return (
-
         //handleSubmit valida primeiro e depois chama a função aoEnviar.
         <>
             <button className="botao botao-secundario" type="button" onClick={aoVoltar}><span aria-hidden="true">← </span>Voltar</button>
+
             <h1>Novo cliente</h1>
             <form className="formulario" onSubmit={handleSubmit(aoEnviar)}>
                 <div className="campo-formulario">
@@ -79,44 +74,53 @@ function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: Form
                     <input id="nome" {...register("nome")} />
                     {errors.nome && <p className="erro" role="alert">{errors.nome.message}</p>}
                 </div>
+
                 <div className="campo-formulario">
                     <label htmlFor="nomeSocial">Nome social (opcional): </label>
                     <input id="nomeSocial" {...register("nomeSocial")} />
                 </div>
+
                 <div className="campo-formulario">
                     <label htmlFor="dataNascimento">Data de nascimento: </label>
                     <input type="date" id="dataNascimento" {...register("dataNascimento")} />
                     {errors.dataNascimento && <p className="erro" role="alert">{errors.dataNascimento.message}</p>}
                 </div>
+
                 <div className="campo-formulario">
                     <label htmlFor="cpfCnpj">CPF/CNPJ: </label>
                     <input id="cpfCnpj" {...register("cpfCnpj")} />
                     {errors.cpfCnpj && <p className="erro" role="alert">{errors.cpfCnpj.message}</p>}
                 </div>
+
                 <div className="campo-formulario">
                     <label htmlFor="rg">RG (opcional): </label>
                     <input id="rg" {...register("rg")} />
                 </div>
+
                 <div className="campo-formulario">
                     <label htmlFor="email">E-mail</label>
                     <input id="email" {...register("email")} />
                     {errors.email && <p className="erro" role="alert">{errors.email.message}</p>}
                 </div>
+
                 <div className="campo-formulario campo-largo">
                     <label htmlFor="endereco">Endereço: </label>
                     <input id="endereco" {...register("endereco")} />
                     {errors.endereco && <p className="erro" role="alert">{errors.endereco.message}</p>}
                 </div>
+
                 <div className="campo-formulario">
                     <label htmlFor="rendaAnual">Renda anual: </label>
                     <input type="number" step="0.01" id="rendaAnual" {...register("rendaAnual")} />
                     {errors.rendaAnual && <p className="erro" role="alert">{errors.rendaAnual.message}</p>}
                 </div>
+
                 <div className="campo-formulario">
                     <label htmlFor="patrimonio">Patrimônio: </label>
                     <input type="number" step="0.01" id="patrimonio" {...register("patrimonio")} />
                     {errors.patrimonio && <p className="erro" role="alert">{errors.patrimonio.message}</p>}
                 </div>
+
                 <div className="campo-formulario">
                     <label htmlFor="estadoCivil">Estado civil: </label>
                     <select id="estadoCivil" {...register("estadoCivil")}>
@@ -127,6 +131,7 @@ function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: Form
                     </select>
                     {errors.estadoCivil && <p className="erro" role="alert">{errors.estadoCivil.message}</p>}
                 </div>
+
                 <div className="campo-formulario">
                     <label htmlFor="codigoAgencia">Agência: </label>
                     <select id="codigoAgencia" {...register("codigoAgencia")}>
@@ -137,15 +142,18 @@ function FormularioCliente({ agencias, clientes, aoCadastrar, aoCancelar }: Form
                     </select>
                     {errors.codigoAgencia && <p className="erro" role="alert">{errors.codigoAgencia.message}</p>}
                 </div>
+
                 <div className="botao-cadastro">
                     <button className="botao" type="submit">Cadastrar</button>
                 </div>
             </form>
+
             {novoCliente && (
                 <ResumoCadastro cliente={novoCliente}
                     nomeAgencia={agencias.find(a => a.codigo === novoCliente.codigoAgencia)?.nome ?? "Não informada"}
                     aoConfirmar={confirmarCadastro}
-                    aoCorrigir={() => setNovoCliente(null)} />
+                    aoCorrigir={() => setNovoCliente(null)} 
+                />
             )}
             <p className="dica">Os campos sem "(opcional)" são obrigatórios.</p>
         </>

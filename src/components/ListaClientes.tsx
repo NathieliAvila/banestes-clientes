@@ -31,12 +31,10 @@ function ListaClientes({ clientes, aoSelecionar }: ListaClientesProps) {
                             strokeLinejoin="round" aria-hidden="true">
                             <polyline points="9 6 15 12 9 18" />
                         </svg>
-
                     </button>
                 </li>
             ))}
         </ul>
     );
 }
-
 export default ListaClientes;

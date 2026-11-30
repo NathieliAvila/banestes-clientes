@@ -44,12 +44,13 @@ function ResumoCadastro({ cliente, nomeAgencia, aoConfirmar, aoCorrigir }: Resum
                     </div>
                 ))}
             </dl>
+
             <div className="botao-cadastro">
                 <button type="button" className="botao botao-secundario" onClick={() => dialogoRef.current?.close()}>Corrigir</button>
                 <button type="button" className="botao" onClick={aoConfirmar}>Confirmar cadastro</button>
             </div>
         </dialog>
-    )
+    );
 
 }
 
