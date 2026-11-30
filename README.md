@@ -23,8 +23,7 @@ components (telas), services (leitura e parsing do CSV), utils (normalização, 
 
 # Decisões técnicas
 - Papa Parse em vez de parser manual: resolve vírgulas, aspas e quebras de linha dentro de campos.
-- Normalização por linhas: uma linha inválida é ignorada e registrada nos avisos
-  (console), sem derrubar o sistema.
+- Normalização por linhas: uma linha inválida é ignorada e registrada nos avisos (console), sem derrubar o sistema.
 - Promise.all: carrega as três abas de dados de uma vez. Se uma delas falhar, nada é exibido, para não mostrar dados incompletos.
 - Ligações: cliente → agência pelo `codigo` (não pelo `id`); conta → cliente pelo `cpfCnpj`.
 - Identificadores sempre como texto; datas criadas no fuso local e validadas.
@@ -38,7 +37,6 @@ erros anunciados (`role="alert"`), `<dialog>` nativo no resumo e `lang="pt-BR"`.
 Lighthouse (acessibilidade): 100. Navegação adaptada até 500% de zoom.
 
 ## Situações inesperadas
-
 ### CPF/CNPJ com quantidade de dígitos inválida
 8 clientes da planilha (CLI-011, 022, 044, 054, 064, 074, 084 e 094) têm
 CPF/CNPJ com 8 a 10 dígitos, quando o esperado é 11 (CPF) ou 14 (CNPJ). Minha hipótese é que o
